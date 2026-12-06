@@ -87,3 +87,7 @@ mailer/          # separate Node mailer service — see mailer/AGENTS.md
 - Never commit secrets. Check `git status` / `git diff` before staging; stage only intended files.
 - Don't change git config, skip hooks, force-push, or amend others' commits without being asked.
 - Infrastructure/Docker changes: test locally (`docker build`, `npm run build`) before pushing; never hotfix production directly.
+
+## Memory
+
+This repo participates in the shared agent-memory system (project_id `bricksnbytes`). Agents may append short, secret-free notes via the `memory_append` MCP tool (kind e.g. `fact`, `decision`) and sync with `python3 ~/.local/bin/agent-memory-sync.py --repo ~/dev/agent-memory --sync`. See `~/dev/agent-memory/README.md` for the note format and project_id mapping. Never put secrets, tokens, absolute paths, or links in notes.
