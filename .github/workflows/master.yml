@@ -19,6 +19,9 @@ on:
     # Weekly rebuild so patched base images are not held hostage by the GHA layer cache.
     - cron: '0 4 * * 1'
 
+permissions:
+  contents: read
+
 jobs:
   pr-tests:
     uses: ./.github/workflows/pr-tests.yml
